@@ -1,0 +1,38 @@
+* {
+  margin: 0;              /* Elimina márgenes por defecto */
+  padding: 0;             /* Elimina padding por defecto */
+  box-sizing: border-box; /* Incluye padding y border en el tamaño */
+}
+
+/* Header fijo en la parte superior */
+.fixed-header {
+  position: fixed;      /* Fijo en la pantalla */
+  top: 0;              /* Pegado arriba */
+  left: 0;             /* Pegado a la izquierda */
+  width: 100%;         /* Ocupa todo el ancho */
+  height: 70px;        /* Altura del header */
+  background-color: var(--color-primary);  /* Color de fondo */
+  z-index: 1000;       /* Siempre encima de otros elementos */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  /* Sombra sutil */
+}
+
+/* Contenido principal - empieza debajo del header */
+#app-content {
+  margin-top: 70px;    /* Espacio para el header fijo */
+  min-height: calc(100vh - 70px);  /* Ocupa el resto de la pantalla */
+  padding: 2rem;       /* Espaciado interno */
+}
+
+/* Cuando se muestra un proyecto en iframe */
+#app-content.iframe-mode {
+  padding: 0;          /* Sin padding para que el iframe ocupe todo */
+  margin-top: 70px;    /* Mantiene espacio para header */
+}
+
+/* El iframe que contendrá tus proyectos */
+.project-iframe {
+  width: 100%;                        /* Ancho completo */
+  height: calc(100vh - 70px);        /* Alto completo menos header */
+  border: none;                       /* Sin borde */
+  display: block;                     /* Ocupa todo el espacio */
+}
